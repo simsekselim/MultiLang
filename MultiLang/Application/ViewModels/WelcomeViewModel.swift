@@ -41,14 +41,6 @@ extension WelcomeViewModel: Routable {
 
     static func createView(from route: Route, coordinator: Coordinator) -> AnyView {
         let viewModel = WelcomeViewModel(coordinator: coordinator)
-        
-        switch LanguageStore.shared.current {
-        case .tr:
-            return AnyView(WelcomeViewTR(viewModel: viewModel))
-        case .en:
-            return AnyView(WelcomeViewEN(viewModel: viewModel))
-        case .ar:
-            return AnyView(WelcomViewAR(viewModel: viewModel))
-        }
+        return AnyView(WelcomeContentRegistry.View(viewModel: viewModel))
     }
 }

@@ -1,26 +1,22 @@
 //
-//  WelcomViewAR.swift
+//  WelcomeContentAR.swift
 //  MultiLang
 //
-//  Created by selim on 28.11.2025.
+//  Language: Arabic
 //
 
 import SwiftUI
 
-struct WelcomViewAR: BaseView {
-    @StateObject var viewModel: WelcomeViewModel
+struct WelcomeContentAR: View {
+    let text: String
 
-    init(viewModel: WelcomeViewModel) {
-        _viewModel = StateObject(wrappedValue: viewModel)
-    }
-
-    var content: some View {
+    var body: some View {
         VStack(spacing: 16) {
             Text("🇦🇪 مرحباً")
                 .font(.largeTitle.bold())
                 .foregroundColor(.green)
 
-            Text(viewModel.text)
+            Text(text)
                 .font(.title2)
                 .multilineTextAlignment(.trailing)
                 .environment(\.layoutDirection, .rightToLeft)
@@ -28,6 +24,11 @@ struct WelcomViewAR: BaseView {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color.green.opacity(0.1))
-        
+    }
+
+    static func register() {
+        WelcomeContentRegistry.register(.ar) { text in
+            AnyView(WelcomeContentAR(text: text))
+        }
     }
 }

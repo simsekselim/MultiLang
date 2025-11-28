@@ -1,31 +1,33 @@
 //
-//  WelcomeViewTR.swift
+//  WelcomeContentTR.swift
 //  MultiLang
 //
-//  Created by selim on 28.11.2025.
+//  Language: Turkish
 //
 
 import SwiftUI
 
-struct WelcomeViewTR: BaseView {
-    @StateObject var viewModel: WelcomeViewModel
+struct WelcomeContentTR: View {
+    let text: String
 
-    init(viewModel: WelcomeViewModel) {
-        _viewModel = StateObject(wrappedValue: viewModel)
-    }
-
-    var content: some View {
+    var body: some View {
         VStack {
             Text("🇹🇷 Hoş Geldin")
                 .font(.largeTitle.bold())
                 .foregroundColor(.red)
 
-            Text(viewModel.text)
+            Text(text)
                 .font(.title2)
                 .foregroundColor(.black)
                 .padding()
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color.yellow.opacity(0.2))
+    }
+
+    static func register() {
+        WelcomeContentRegistry.register(.tr) { text in
+            AnyView(WelcomeContentTR(text: text))
+        }
     }
 }

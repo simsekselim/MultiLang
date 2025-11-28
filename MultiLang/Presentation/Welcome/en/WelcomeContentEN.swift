@@ -1,30 +1,32 @@
 //
-//  WelcomeView.swift
+//  WelcomeContentEN.swift
 //  MultiLang
 //
-//  Created by selim on 26.11.2025.
+//  Language: English
 //
 
 import SwiftUI
 
-struct WelcomeViewEN: BaseView {
-    @StateObject var viewModel: WelcomeViewModel
+struct WelcomeContentEN: View {
+    let text: String
 
-    init(viewModel: WelcomeViewModel) {
-        _viewModel = StateObject(wrappedValue: viewModel)
-    }
-
-    var content: some View {
+    var body: some View {
         VStack(spacing: 20) {
             Text("🇬🇧 Welcome")
                 .font(.largeTitle.weight(.semibold))
                 .foregroundColor(.blue)
 
-            Text(viewModel.text)
+            Text(text)
                 .font(.title3)
                 .padding()
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color.blue.opacity(0.1))
+    }
+
+    static func register() {
+        WelcomeContentRegistry.register(.en) { text in
+            AnyView(WelcomeContentEN(text: text))
+        }
     }
 }

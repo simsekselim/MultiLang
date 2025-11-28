@@ -31,7 +31,7 @@ final class BrochuresViewModel: BaseViewModel {
 
     func didSelectBrochure(_ brochure: Brochure) {
         coordinator?.navigate(
-            to: "https://myapp.com/brochures/\(brochure.id)"
+            to: "https://multilang.com/brochures/\(brochure.id)"
         )
     }
 }
