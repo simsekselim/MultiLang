@@ -77,6 +77,11 @@ class AppCoordinator: ObservableObject, Coordinator {
             currentTab = tab
         }
 
+        // Avoid pushing the tab's root route onto its own stack.
+        if route == currentTab.rootRoute {
+            return
+        }
+
         navigate(to: route)
     }
 

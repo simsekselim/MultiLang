@@ -41,6 +41,7 @@ extension ProductDetailViewModel: Routable {
     static var routeConfig: RouteConfig {
         RouteConfig(
             activity: "ecommerce",
+            tab: TabConfig(identifier: "main", icon: "house.fill", index: 1),
             path: "/products/:id"
         )
     }
